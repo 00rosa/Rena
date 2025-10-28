@@ -1,0 +1,96 @@
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { Product, ProductsState, ProductFilters } from '../../types';
+
+const initialState: ProductsState = {
+  items: [],
+  featured: [],
+  currentProduct: null,
+  loading: false,
+  error: null,
+  filters: {
+    searchQuery: '',
+    priceRange: { min: 0, max: 10000 },
+  },
+  pagination: {
+    page: 1,
+    limit: 20,
+    total: 0,
+    totalPages: 0,
+    hasNext: false,
+    hasPrev: false,
+  },
+};
+
+const productsSlice = createSlice({
+  name: 'products',
+  initialState,
+  reducers: {
+    setProducts: (state, action: PayloadAction<Product[]>) => {
+      state.items = action.payload;
+    },
+    setFeaturedProducts: (state, action: PayloadAction<Product[]>) => {
+      state.featured = action.payload;
+    },
+    setCurrentProduct: (state, action: PayloadAction<Product | null>) => {
+      state.currentProduct = action.payload;
+    },
+    addProduct: (state, action: PayloadAction<Product>) => {
+      state.items.unshift(action.payload);
+    },
+    updateProduct: (state, action: PayloadAction<Product>) => {
+      const index = state.items.findIndex(item => item.id === action.payload.id);
+      if (index !== -1) {
+        state.items[index] = action.payload;
+      }
+      if (state.currentProduct?.id === action.payload.id) {
+        state.currentProduct = action.payload;
+      }
+    },
+    deleteProduct: (state, action: PayloadAction<string>) => {
+      state.items = state.items.filter(item => item.id !== action.payload);
+      if (state.currentProduct?.id === action.payload) {
+        state.currentProduct = null;
+      }
+    },
+    setLoading: (state, action: PayloadAction<boolean>) => {
+      state.loading = action.payload;
+    },
+    setError: (state, action: PayloadAction<string | null>) => {
+      state.error = action.payload;
+    },
+    setFilters: (state, action: PayloadAction<Partial<ProductFilters>>) => {
+      state.filters = { ...state.filters, ...action.payload };
+    },
+    clearFilters: (state) => {
+      state.filters = {
+        searchQuery: '',
+        priceRange: { min: 0, max: 10000 },
+      };
+    },
+    setPagination: (state, action: PayloadAction<Partial<ProductsState['pagination']>>) => {
+      state.pagination = { ...state.pagination, ...action.payload };
+    },
+    clearProducts: (state) => {
+      state.items = [];
+      state.featured = [];
+      state.currentProduct = null;
+    },
+  },
+});
+
+export const {
+  setProducts,
+  setFeaturedProducts,
+  setCurrentProduct,
+  addProduct,
+  updateProduct,
+  deleteProduct,
+  setLoading,
+  setError,
+  setFilters,
+  clearFilters,
+  setPagination,
+  clearProducts,
+} = productsSlice.actions;
+
+export default productsSlice.reducer;
