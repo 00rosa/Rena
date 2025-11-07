@@ -33,12 +33,12 @@ export const ProfileScreen: React.FC = () => {
     {
       icon: 'person-outline',
       title: 'Editar Perfil',
-      onPress: () => console.log('Edit profile'),
+      onPress: () => navigation.navigate('EditProfile' as never),
     },
     {
       icon: 'lock-closed-outline',
       title: 'Cambiar Contraseña',
-      onPress: () => console.log('Change password'),
+      onPress: () => navigation.navigate('ChangePassword' as never),
     },
     {
       icon: 'notifications-outline',
@@ -72,8 +72,16 @@ export const ProfileScreen: React.FC = () => {
         <Text style={styles.userName}>{user?.name}</Text>
         <Text style={styles.userEmail}>{user?.email}</Text>
         <Text style={styles.memberSince}>
-          Miembro desde {formatters.formatDate(user?.createdAt || '')}
+          Miembro desde {formatters.formatDate(user?.createdAt || new Date().toISOString())}
         </Text>
+        
+        <TouchableOpacity 
+          style={styles.editProfileButton}
+          onPress={() => navigation.navigate('EditProfile' as never)}
+        >
+          <Ionicons name="create-outline" size={16} color={colors.primary} />
+          <Text style={styles.editProfileText}>Editar Perfil</Text>
+        </TouchableOpacity>
       </View>
 
       {/* Estadísticas */}
@@ -149,6 +157,22 @@ const styles = StyleSheet.create({
   memberSince: {
     fontSize: 14,
     color: colors.lightGray,
+    marginBottom: 16,
+  },
+  editProfileButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: colors.primary,
+    borderRadius: 20,
+    gap: 6,
+  },
+  editProfileText: {
+    fontSize: 14,
+    color: colors.primary,
+    fontWeight: '600',
   },
   stats: {
     flexDirection: 'row',

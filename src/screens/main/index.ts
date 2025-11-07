@@ -5,3 +5,5 @@ export { default as MyProductsScreen } from './MyProductsScreen';
 export { default as AddProductScreen } from './AddProductScreen';
 export { default as EditProductScreen } from './EditProductScreen';
 export { default as FavoritesScreen } from './FavoritesScreen';
+export { default as EditProfileScreen } from './EditProfileScreen';
+export { default as ChangePasswordScreen } from './ChangePasswordScreen';

@@ -1,3 +1,4 @@
+// src/screens/MyProductsScreen.tsx
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -6,12 +7,13 @@ import {
   StyleSheet,
   TouchableOpacity,
   Alert,
+  RefreshControl,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { useProducts, useAuth } from '../../hooks';
 import { EmptyState } from '../../components/common/EmptyState';
-import { ProductCard} from '../../components/ui';
+import { ProductCard } from '../../components/ui';
 import { LoadingSpinner, ErrorMessage, Button } from '../../components/common';
 import { colors } from '../../constants';
 
@@ -23,6 +25,7 @@ export const MyProductsScreen: React.FC = () => {
 
   useEffect(() => {
     if (user) {
+      console.log('Cargando productos para usuario:', user.id);
       loadUserProducts(user.id);
     }
   }, [user]);
@@ -42,7 +45,7 @@ export const MyProductsScreen: React.FC = () => {
     navigation.navigate('EditProduct', { productId: product.id });
   };
 
-  const handleDeleteProduct = (product: any) => {
+  const handleDeleteProduct = async (product: any) => {
     Alert.alert(
       'Eliminar Producto',
       `¿Estás seguro de que deseas eliminar "${product.title}"?`,
@@ -51,7 +54,18 @@ export const MyProductsScreen: React.FC = () => {
         {
           text: 'Eliminar',
           style: 'destructive',
-          onPress: () => deleteProduct(product.id),
+          onPress: async () => {
+            const result = await deleteProduct(product.id);
+            if (result.success) {
+              Alert.alert('Éxito', 'Producto eliminado correctamente');
+              // Recargar productos después de eliminar
+              if (user) {
+                loadUserProducts(user.id);
+              }
+            } else {
+              Alert.alert('Error', result.error || 'Error al eliminar producto');
+            }
+          },
         },
       ]
     );
@@ -61,7 +75,7 @@ export const MyProductsScreen: React.FC = () => {
     navigation.navigate('ProductDetail', { productId: product.id });
   };
 
-  if (loading) {
+  if (loading && !refreshing) {
     return <LoadingSpinner text="Cargando tus productos..." />;
   }
 
@@ -127,8 +141,13 @@ export const MyProductsScreen: React.FC = () => {
           )}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.productsList}
-          refreshing={refreshing}
-          onRefresh={handleRefresh}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              colors={[colors.primary]}
+            />
+          }
         />
       )}
     </View>
