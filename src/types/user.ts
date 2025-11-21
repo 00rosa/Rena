@@ -1,20 +1,11 @@
 import { Product } from './products';
-
-export interface Pagination {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
-  hasNext: boolean;
-  hasPrev: boolean;
-}
+import { Pagination } from './common'; // ✅ Importar Pagination de common
 
 export interface UserProfile {
   id: string;
   email: string;
   name: string;
   phone?: string;
-  avatarUrl?: string;
   createdAt: string;
   updatedAt?: string;
   lastLogin?: string;
@@ -36,14 +27,13 @@ export interface UserProductsState {
   products: Product[];
   loading: boolean;
   error: string | null;
-  pagination: Pagination;
+  pagination: Pagination; // ✅ Usando el tipo importado
 }
 
 export interface UpdateProfileData {
   name?: string;
   email?: string;
   phone?: string;
-  avatar?: File;
 }
 
 export interface ChangePasswordData {

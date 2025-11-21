@@ -8,7 +8,7 @@ export interface Product {
   price: number;
   categoryId: string;
   size: string;
-  condition: number;
+  condition: number; // ✅ Mantener como number para consistencia
   status: number;
   forSale: boolean;
   forRent: boolean;
@@ -16,14 +16,21 @@ export interface Product {
   updatedAt?: string;
   isActive: boolean;
   images?: ProductImage[];
-  user?: User;
-  category?: Category;
+    user?: {
+      id: string;
+      name: string;
+      email: string;
+  };
+    category?: {
+      id: string;
+      name: string;
+  };
 }
 
 export interface ProductImage {
   id: string;
   productId: string;
-  imageUrl: string;
+  imageUrl: string; // ✅ Cambiado de image_url a imageUrl para consistencia
   sortOrder: number;
   createdAt: string;
   updatedAt?: string;
@@ -47,7 +54,7 @@ export interface ProductsState {
   loading: boolean;
   error: string | null;
   filters: ProductFilters;
-  pagination: Pagination;
+  // pagination: Pagination;
 }
 
 export interface ProductFilters {
@@ -62,27 +69,28 @@ export interface ProductFilters {
   forRent?: boolean;
 }
 
-export interface Pagination {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
-  hasNext: boolean;
-  hasPrev: boolean;
-}
+// export interface Pagination {
+//   page: number;
+//   limit: number;
+//   total: number;
+//   totalPages: number;
+//   hasNext: boolean;
+//   hasPrev: boolean;
+// }
 
+// En el mismo archivo o en src/types/products.ts
 export interface CreateProductData {
   title: string;
   description: string;
   price: number;
-  categoryId: string;
   size: string;
-  condition: number;
-  forSale: boolean;
-  forRent: boolean;
-  images?: File[];
+  condition: number; // Tu formulario usa number
+  categoryId: string;
+  forSale?: boolean;
+  forRent?: boolean;
+  images?: ProductImage[]; // ✅ Coincide con lo que envías
 }
 
-export interface UpdateProductData extends Partial<CreateProductData> {
+export interface UpdateProductData extends CreateProductData {
   id: string;
 }

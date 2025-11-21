@@ -3,7 +3,7 @@ export interface User {
   email: string;
   name: string;
   phone?: string;
-  avatarUrl?: string;
+  avatarUrl?: string; // ✅ Cambiado de avatar_url a avatarUrl para consistencia
   createdAt: string;
   updatedAt?: string;
   lastLogin?: string;

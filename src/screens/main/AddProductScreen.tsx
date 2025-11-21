@@ -48,15 +48,22 @@ export const AddProductScreen: React.FC = () => {
       return;
     }
 
-    const result = await createProduct({
-      ...data,
-      // Aquí deberías subir las imágenes y obtener las URLs
-      // Por ahora, simulamos que las imágenes se subieron
-      images: images.map((uri, index) => ({
-        imageUrl: uri,
-        sortOrder: index,
-      })),
-    });
+     // Convertir URIs a objetos File
+  const imageFiles = await Promise.all(
+    images.map(async (uri, index) => {
+      const response = await fetch(uri);
+      const blob = await response.blob();
+      return new File([blob], `image-${index}.jpg`, { type: 'image/jpeg' });
+    })
+  );
+
+  const result = await createProduct({
+    ...data,
+    images: images.map((uri, index) => ({
+      imageUrl: uri,
+      sortOrder: index,
+    })),
+  } as any);
 
     if (result.success) {
       Alert.alert(

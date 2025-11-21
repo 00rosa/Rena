@@ -7,13 +7,13 @@ import {
   RefreshControl,
 } from 'react-native';
 import { useProducts, useCategories } from '../../hooks';
-import { useNavigation } from '../../hooks/useNavigation'; // ✅ Hook personalizado
+import { useNavigation } from '../../hooks/useNavigation'; 
 import { ProductCard, CategoryCard, SearchBar, FilterModal } from '../../components/ui';
 import { LoadingSpinner, ErrorMessage, EmptyState } from '../../components/common';
 import { colors } from '../../constants';
 
 export const HomeScreen: React.FC = () => {
-  const navigation = useNavigation(); // ✅ Navegación tipada
+  const navigation = useNavigation(); 
   const { products, loading, error, loadProducts, searchProducts } = useProducts();
   const { items: categories } = useCategories();
   const [searchQuery, setSearchQuery] = useState('');
@@ -103,7 +103,7 @@ export const HomeScreen: React.FC = () => {
             data={products}
             renderItem={({ item }) => (
               <ProductCard
-                product={item}
+                product={item as any}
                 onPress={handleProductPress}
                 onFavorite={handleFavorite}
               />

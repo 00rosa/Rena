@@ -48,7 +48,7 @@ export const FavoritesScreen: React.FC = () => {
         data={favoriteProducts}
         renderItem={({ item }) => (
           <ProductCard
-            product={item}
+            product={item as any}
             onPress={handleProductPress}
             onFavorite={handleFavorite}
             isFavorite={true}

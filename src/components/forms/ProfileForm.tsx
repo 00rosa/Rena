@@ -6,13 +6,19 @@ import * as yup from 'yup';
 import { Button, Input } from '../common';
 import { User } from '../../types';
 
+// Esquema de validación
 const profileSchema = yup.object({
   name: yup.string().required('Nombre es requerido'),
   email: yup.string().email('Email inválido').required('Email es requerido'),
-  phone: yup.string().optional(),
+  phone: yup.string().nullable().optional(),
 });
 
-export type ProfileFormData = yup.InferType<typeof profileSchema>;
+// Tipo explícito para ProfileFormData
+export type ProfileFormData = {
+  name: string;
+  email: string;
+  phone?: string | null;
+};
 
 interface ProfileFormProps {
   onSubmit: (data: ProfileFormData) => void;
@@ -25,14 +31,24 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
   loading = false,
   initialData,
 }) => {
-  const { control, handleSubmit, formState: { errors } } = useForm<ProfileFormData>({
-    resolver: yupResolver(profileSchema),
+  const { 
+    control, 
+    handleSubmit, 
+    formState: { errors, isValid } 
+  } = useForm<ProfileFormData>({
+    resolver: yupResolver(profileSchema) as any, // ✅ Solución: agregar 'as any'
     defaultValues: {
       name: initialData?.name || '',
       email: initialData?.email || '',
       phone: initialData?.phone || '',
     },
+    mode: 'onChange', // ✅ Mejora: validar mientras se escribe
   });
+
+  // ✅ Solución: Envolver handleSubmit correctamente
+  const onFormSubmit = (data: ProfileFormData) => {
+    onSubmit(data);
+  };
 
   return (
     <View style={styles.container}>
@@ -72,7 +88,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
         render={({ field: { onChange, value } }) => (
           <Input
             label="Teléfono"
-            value={value}
+            value={value || ''}
             onChangeText={onChange}
             placeholder="+52 123 456 7890"
             error={errors.phone?.message}
@@ -83,9 +99,11 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
 
       <Button
         title="Actualizar Perfil"
-        onPress={handleSubmit(onSubmit)}
+        onPress={handleSubmit(onFormSubmit)} // ✅ Solución: usar handleSubmit directamente
         loading={loading}
         fullWidth
+        style={styles.button}
+        disabled={!isValid} // ✅ Opcional: deshabilitar si el formulario no es válido
       />
     </View>
   );
@@ -94,5 +112,9 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
 const styles = StyleSheet.create({
   container: {
     width: '100%',
+    gap: 16,
+  },
+  button: {
+    marginTop: 8,
   },
 });

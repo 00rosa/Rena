@@ -1,19 +1,18 @@
+// useAuth.ts - CORREGIDO
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigation } from '@react-navigation/native';
 import { RootState, AppDispatch } from '../store';
 import { setCredentials, logout, setLoading, setError } from '../store/slices/authSlice';
 import { LoginData, RegisterData, User } from '../types';
 
 export const useAuth = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const navigation = useNavigation<any>();
   const auth = useSelector((state: RootState) => state.auth);
 
   const login = async (credentials: LoginData) => {
     try {
       dispatch(setLoading(true));
       
-      // Simular llamada a API - reemplaza con tu backend real
+      // Simular llamada a API
       const mockUser: User = {
         id: '1',
         email: credentials.email,
@@ -26,16 +25,13 @@ export const useAuth = () => {
 
       const mockToken = 'mock-jwt-token-' + Date.now();
       
-      // ✅ Corregido: Pasar los parámetros correctos a setCredentials
       dispatch(setCredentials({
         user: mockUser,
         token: mockToken
       }));
 
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'Main' }],
-      });
+      // ✅ ELIMINADO: navigation.reset()
+      // El AppNavigator detectará automáticamente el cambio de estado
       
       return { success: true };
     } catch (error: any) {
@@ -54,7 +50,7 @@ export const useAuth = () => {
     try {
       dispatch(setLoading(true));
       
-      // Simular registro - reemplaza con tu backend real
+      // Simular registro
       const mockUser: User = {
         id: '2',
         email: userData.email,
@@ -67,16 +63,12 @@ export const useAuth = () => {
 
       const mockToken = 'mock-jwt-token-' + Date.now();
       
-      // ✅ Corregido: Pasar los parámetros correctos
       dispatch(setCredentials({
         user: mockUser,
         token: mockToken
       }));
 
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'Main' }],
-      });
+      // ✅ ELIMINADO: navigation.reset()
       
       return { success: true };
     } catch (error: any) {
@@ -93,10 +85,8 @@ export const useAuth = () => {
 
   const logoutUser = () => {
     dispatch(logout());
-    navigation.reset({
-      index: 0,
-      routes: [{ name: 'Login' }],
-    });
+    // ✅ ELIMINADO: navigation.reset()
+    // El AppNavigator detectará automáticamente el cambio de estado
   };
 
   const updateProfile = async (profileData: any) => {

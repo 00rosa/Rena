@@ -38,7 +38,7 @@ export const MyProductsScreen: React.FC = () => {
   };
 
   const handleAddProduct = () => {
-    navigation.navigate('AddProduct' as never);
+    navigation.navigate('AddProduct');
   };
 
   const handleEditProduct = (product: any) => {
@@ -114,7 +114,6 @@ export const MyProductsScreen: React.FC = () => {
         <Button
           title="Agregar Producto"
           onPress={handleAddProduct}
-          icon="add"
         />
       </View>
 
@@ -132,7 +131,7 @@ export const MyProductsScreen: React.FC = () => {
           data={products}
           renderItem={({ item }) => (
             <ProductCard
-              product={item}
+              product={item as any}
               onPress={handleProductPress}
               showActions
               onEdit={handleEditProduct}

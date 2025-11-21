@@ -1,5 +1,61 @@
+// En tu archivo del slice (productsSlice.ts)
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Product, ProductsState, ProductFilters } from '../../types';
+
+// Definir interfaces corregidas
+interface PriceRange {
+  min: number;
+  max: number;
+}
+
+interface ProductFilters {
+  searchQuery: string;
+  priceRange: PriceRange;
+}
+
+interface PaginationState {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrev: boolean;
+}
+
+// ✅ INTERFAZ PRODUCT CORREGIDA
+interface ProductImage {
+  id?: string;
+  imageUrl: string;
+  sortOrder: number;
+  productId?: string;
+}
+
+interface Product {
+  id: string;
+  user_id: string;
+  title: string;
+  description: string;
+  price: number;
+  category_id: string;
+  size: string;
+  condition: string; // ✅ Cambiado de number a string para coincidir con tu formulario
+  for_sale: boolean;
+  for_rent: boolean;
+  created_at: string;
+  status?: number; // ✅ Agregado: 1=activo, 2=inactivo, 3=vendido
+  images?: ProductImage[]; // ✅ Cambiado de string[] a ProductImage[]
+  // Campos opcionales para el formulario
+  categoryId?: string; // ✅ Para compatibilidad con el formulario
+}
+
+interface ProductsState {
+  items: Product[];
+  featured: Product[];
+  currentProduct: Product | null;
+  loading: boolean;
+  error: string | null;
+  filters: ProductFilters;
+  pagination: PaginationState;
+}
 
 const initialState: ProductsState = {
   items: [],
@@ -20,6 +76,8 @@ const initialState: ProductsState = {
     hasPrev: false,
   },
 };
+
+// ... el resto del slice permanece igual
 
 const productsSlice = createSlice({
   name: 'products',
@@ -67,8 +125,11 @@ const productsSlice = createSlice({
         priceRange: { min: 0, max: 10000 },
       };
     },
-    setPagination: (state, action: PayloadAction<Partial<ProductsState['pagination']>>) => {
-      state.pagination = { ...state.pagination, ...action.payload };
+    setPagination: (state, action: PayloadAction<Partial<PaginationState>>) => {
+      state.pagination = { 
+        ...state.pagination, 
+        ...action.payload 
+      };
     },
     clearProducts: (state) => {
       state.items = [];

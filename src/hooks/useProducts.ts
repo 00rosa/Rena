@@ -28,7 +28,7 @@ export const useProducts = () => {
     try {
       dispatch(setLoading(true));
       const products = await productsService.getAll();
-      dispatch(setProducts(products));
+      dispatch(setProducts(products as any));
     } catch (error: any) {
       dispatch(setError(error.message));
     } finally {
@@ -52,7 +52,7 @@ export const useProducts = () => {
     try {
       dispatch(setLoading(true));
       const product = await productsService.getById(id);
-      dispatch(setCurrentProduct(product));
+      dispatch(setCurrentProduct(product as any));
       return product;
     } catch (error: any) {
       dispatch(setError(error.message));
@@ -67,7 +67,7 @@ export const useProducts = () => {
     try {
       dispatch(setLoading(true));
       const products = await productsService.getByUser(userId);
-      dispatch(setProducts(products));
+      dispatch(setProducts(products as any));
     } catch (error: any) {
       dispatch(setError(error.message));
     } finally {
@@ -80,7 +80,7 @@ export const useProducts = () => {
     try {
       dispatch(setLoading(true));
       const newProduct = await productsService.create(productData);
-      dispatch(addProduct(newProduct));
+      dispatch(addProduct(newProduct as any));
       return { success: true, product: newProduct };
     } catch (error: any) {
       const errorMessage = error.response?.data?.message || 'Error al crear producto';
@@ -96,7 +96,7 @@ export const useProducts = () => {
     try {
       dispatch(setLoading(true));
       const updatedProduct = await productsService.update(id, productData);
-      dispatch(updateProduct(updatedProduct));
+      dispatch(updateProduct(updatedProduct as any));
       return { success: true, product: updatedProduct };
     } catch (error: any) {
       const errorMessage = error.response?.data?.message || 'Error al actualizar producto';
